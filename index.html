@@ -14,30 +14,52 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #222222;
+  background: #f8fafc;
+  color: #172033;
   line-height: 1.6;
 }
 
 header {
-  background: #172554;
+  background: linear-gradient(120deg,#172554,#2563eb,#7c3aed);
   color: white;
   text-align: center;
-  padding: 35px 15px;
+  padding: 45px 15px;
+  overflow: hidden;
 }
 
 header h1 {
-  font-size: 36px;
+  font-size: 38px;
   margin: 0;
+  animation: float 3s ease-in-out infinite;
 }
 
 header p {
-  margin-bottom: 0;
+  font-size: 17px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.banner {
+  margin: 20px auto 0;
+  max-width: 650px;
+  padding: 15px;
+  border: 1px solid #ffffff80;
+  border-radius: 15px;
+  background: #ffffff20;
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px #fff; }
+  to { box-shadow: 0 0 22px #facc15; }
 }
 
 nav {
-  background: #1e3a8a;
-  padding: 14px 5px;
+  background: #172554;
+  padding: 13px 5px;
   text-align: center;
   position: sticky;
   top: 0;
@@ -47,7 +69,7 @@ nav {
 nav a {
   color: white;
   text-decoration: none;
-  margin: 0 8px;
+  margin: 5px 8px;
   font-weight: bold;
   font-size: 14px;
 }
@@ -57,55 +79,63 @@ nav a:hover {
 }
 
 section {
-  max-width: 850px;
+  max-width: 900px;
   margin: auto;
   padding: 25px 16px;
 }
 
 h2 {
-  color: #172554;
+  color: #1e3a8a;
   border-bottom: 2px solid #dbeafe;
   padding-bottom: 8px;
 }
 
 .hero {
-  background: #eff6ff;
+  background: linear-gradient(120deg,#dbeafe,#ede9fe);
   padding: 25px;
-  border-radius: 12px;
+  border-radius: 15px;
   text-align: center;
 }
 
-.hero h2 {
-  border: none;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
 }
 
-.subject-card {
-  background: #f1f5f9;
-  padding: 16px;
-  margin: 15px 0;
-  border-radius: 10px;
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #00000012;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
 }
 
 .lesson {
-  background: #f8fafc;
-  border-left: 4px solid #1e3a8a;
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 8px;
+  background: white;
+  border-left: 5px solid #2563eb;
+  padding: 16px;
+  margin: 14px 0;
+  border-radius: 9px;
+  box-shadow: 0 2px 8px #00000010;
 }
 
 .quiz {
-  background: #eff6ff;
+  background: #eaf2ff;
   padding: 18px;
-  margin-top: 22px;
-  border-radius: 12px;
+  border-radius: 13px;
+  margin-top: 25px;
 }
 
 .question {
   background: white;
-  padding: 12px;
-  border-radius: 8px;
-  margin: 13px 0;
+  padding: 14px;
+  margin: 14px 0;
+  border-radius: 9px;
 }
 
 .question p {
@@ -114,48 +144,76 @@ h2 {
 
 .question label {
   display: block;
-  margin: 9px 0;
-  cursor: pointer;
+  margin: 8px 0;
 }
 
 button {
-  background: #1e3a8a;
+  background: #1d4ed8;
   color: white;
-  border: none;
+  border: 0;
   padding: 12px 18px;
-  border-radius: 7px;
+  border-radius: 8px;
   font-size: 15px;
   cursor: pointer;
+  margin-top: 8px;
 }
 
 button:hover {
   background: #172554;
 }
 
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
 .result {
   font-size: 18px;
   font-weight: bold;
-  margin-top: 15px;
-  color: #172554;
+  color: #1e3a8a;
+}
+
+.score-box {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #1e3a8a;
+  color: white;
 }
 
 footer {
   background: #172554;
   color: white;
   text-align: center;
-  padding: 20px;
-  margin-top: 25px;
+  padding: 25px;
+  margin-top: 30px;
 }
 
-@media (max-width: 500px) {
-  header h1 {
-    font-size: 29px;
-  }
-
-  nav a {
-    display: inline-block;
-    margin: 5px;
-  }
+@media(max-width:500px) {
+  header h1 { font-size: 29px; }
+  nav a { display: inline-block; }
 }
 </style>
 </head>
@@ -164,210 +222,145 @@ footer {
 
 <header>
   <h1>🌍 Learning Planet</h1>
-  <p>Learn Something New Every Day!</p>
+  <p>Learn • Practice • Grow</p>
+
+  <div class="banner">
+    <h2 style="color:white;border:0">
+      ✨ Welcome to Your Learning World!
+    </h2>
+    <p>Discover something amazing every day!</p>
+    <a href="#subjects" style="color:white;font-weight:bold">
+      Start Learning ↓
+    </a>
+  </div>
 </header>
 
 <nav>
   <a href="#home">Home</a>
+  <a href="#subjects">Lessons</a>
   <a href="#english">English</a>
   <a href="#math">Math</a>
   <a href="#science">Science</a>
-  <a href="#about">About</a>
+  <a href="#scores">Scores</a>
+  <a href="#leaderboard">Leaderboard</a>
 </nav>
 
 <section id="home">
   <div class="hero">
-    <h2>Welcome to Learning Planet!</h2>
+    <h2>Welcome, Future Genius! 🚀</h2>
     <p>
-      Your journey to knowledge starts here.
-      Learn new things, practice your skills
-      and test yourself with quizzes!
+      Learn new lessons, complete quizzes,
+      earn points and improve your knowledge.
     </p>
   </div>
 
-  <h2>Our Subjects</h2>
+  <h2 id="subjects">📚 Explore Subjects</h2>
 
-  <div class="subject-card">
-    <h3>📘 English</h3>
-    <p>Learn grammar, vocabulary and sentences.</p>
-    <a href="#english">Start Learning →</a>
-  </div>
+  <div class="cards">
+    <div class="card">
+      <h3>📘 English</h3>
+      <p>Grammar, vocabulary and sentences.</p>
+      <a href="#english">Explore English →</a>
+    </div>
 
-  <div class="subject-card">
-    <h3>🔢 Mathematics</h3>
-    <p>Practice numbers and basic calculations.</p>
-    <a href="#math">Start Learning →</a>
-  </div>
+    <div class="card">
+      <h3>🔢 Mathematics</h3>
+      <p>Numbers, calculations and logic.</p>
+      <a href="#math">Explore Math →</a>
+    </div>
 
-  <div class="subject-card">
-    <h3>🔬 Science</h3>
-    <p>Explore plants, planets and the human body.</p>
-    <a href="#science">Start Learning →</a>
+    <div class="card">
+      <h3>🔬 Science</h3>
+      <p>Plants, space and the human body.</p>
+      <a href="#science">Explore Science →</a>
+    </div>
   </div>
 </section>
 
-<!-- ENGLISH SECTION -->
-
 <section id="english">
-  <h2>📘 English</h2>
-  <p>Let's learn basic English grammar!</p>
+  <h2>📘 English Lessons</h2>
 
   <div class="lesson">
     <h3>1. Noun</h3>
-    <p>
-      A noun is the name of a person, place,
-      animal or thing.
-    </p>
-    <p>Examples: Rahim, School, Cat, Book.</p>
+    <p>A noun is the name of a person, place, animal or thing.</p>
+    <p>Examples: Teacher, School, Cat, Book.</p>
   </div>
 
   <div class="lesson">
-    <h3>2. Verb</h3>
-    <p>A verb is an action word.</p>
-    <p>Examples: Run, Eat, Play, Write.</p>
+    <h3>2. Pronoun</h3>
+    <p>A pronoun is a word used instead of a noun.</p>
+    <p>Examples: He, She, It, They.</p>
   </div>
 
   <div class="lesson">
-    <h3>3. Adjective</h3>
+    <h3>3. Verb</h3>
+    <p>A verb is an action or doing word.</p>
+    <p>Examples: Run, Eat, Write, Play.</p>
+  </div>
+
+  <div class="lesson">
+    <h3>4. Adjective</h3>
     <p>An adjective describes a noun.</p>
-    <p>Examples: Beautiful, Tall, Good, Happy.</p>
+    <p>Examples: Beautiful, Tall, Happy.</p>
   </div>
 
   <div class="quiz">
     <h3>📝 English Quiz</h3>
-    <p>Answer all five questions.</p>
-
     <form id="englishQuiz">
-
-      <div class="question">
-        <p>1. Which one is a noun?</p>
-        <label><input type="radio" name="e1" value="a"> Run</label>
-        <label><input type="radio" name="e1" value="b"> School</label>
-        <label><input type="radio" name="e1" value="c"> Beautiful</label>
-      </div>
-
-      <div class="question">
-        <p>2. Which one is a verb?</p>
-        <label><input type="radio" name="e2" value="a"> Eat</label>
-        <label><input type="radio" name="e2" value="b"> Book</label>
-        <label><input type="radio" name="e2" value="c"> Tall</label>
-      </div>
-
-      <div class="question">
-        <p>3. Which one is an adjective?</p>
-        <label><input type="radio" name="e3" value="a"> Play</label>
-        <label><input type="radio" name="e3" value="b"> Happy</label>
-        <label><input type="radio" name="e3" value="c"> Table</label>
-      </div>
-
-      <div class="question">
-        <p>4. What is the plural of Cat?</p>
-        <label><input type="radio" name="e4" value="a"> Cats</label>
-        <label><input type="radio" name="e4" value="b"> Cates</label>
-        <label><input type="radio" name="e4" value="c"> Cating</label>
-      </div>
-
-      <div class="question">
-        <p>5. Choose the correct sentence.</p>
-        <label><input type="radio" name="e5" value="a"> He go to school.</label>
-        <label><input type="radio" name="e5" value="b"> He goes to school.</label>
-        <label><input type="radio" name="e5" value="c"> He going school.</label>
-      </div>
-
-      <button type="button"
-      onclick="checkQuiz('englishQuiz','englishResult','e',['b','a','b','a','b'])">
-      Submit English Quiz
+      <div id="englishQuestions"></div>
+      <button type="button" onclick="submitQuiz('english')">
+        Submit English Quiz
       </button>
-
       <p class="result" id="englishResult"></p>
     </form>
   </div>
 </section>
 
-<!-- MATHEMATICS SECTION -->
-
 <section id="math">
-  <h2>🔢 Mathematics</h2>
-  <p>Let's learn basic Mathematics!</p>
+  <h2>🔢 Mathematics Lessons</h2>
 
   <div class="lesson">
     <h3>1. Addition</h3>
     <p>Addition means putting numbers together.</p>
-    <p>Example: 5 + 3 = 8</p>
+    <p>Example: 12 + 8 = 20</p>
   </div>
 
   <div class="lesson">
-    <h3>2. Multiplication</h3>
+    <h3>2. Subtraction</h3>
+    <p>Subtraction means taking one number away from another.</p>
+    <p>Example: 15 - 5 = 10</p>
+  </div>
+
+  <div class="lesson">
+    <h3>3. Multiplication</h3>
     <p>Multiplication is repeated addition.</p>
-    <p>Example: 4 × 3 = 12</p>
+    <p>Example: 5 × 4 = 20</p>
   </div>
 
   <div class="lesson">
-    <h3>3. Division</h3>
+    <h3>4. Division</h3>
     <p>Division means sharing into equal groups.</p>
-    <p>Example: 12 ÷ 3 = 4</p>
+    <p>Example: 24 ÷ 6 = 4</p>
   </div>
 
   <div class="quiz">
     <h3>📝 Mathematics Quiz</h3>
-    <p>Answer all five questions.</p>
-
     <form id="mathQuiz">
-
-      <div class="question">
-        <p>1. What is 15 + 5?</p>
-        <label><input type="radio" name="m1" value="a"> 15</label>
-        <label><input type="radio" name="m1" value="b"> 20</label>
-        <label><input type="radio" name="m1" value="c"> 25</label>
-      </div>
-
-      <div class="question">
-        <p>2. What is 6 × 4?</p>
-        <label><input type="radio" name="m2" value="a"> 20</label>
-        <label><input type="radio" name="m2" value="b"> 24</label>
-        <label><input type="radio" name="m2" value="c"> 28</label>
-      </div>
-
-      <div class="question">
-        <p>3. What is 20 ÷ 5?</p>
-        <label><input type="radio" name="m3" value="a"> 4</label>
-        <label><input type="radio" name="m3" value="b"> 5</label>
-        <label><input type="radio" name="m3" value="c"> 6</label>
-      </div>
-
-      <div class="question">
-        <p>4. What is 9 + 8?</p>
-        <label><input type="radio" name="m4" value="a"> 16</label>
-        <label><input type="radio" name="m4" value="b"> 17</label>
-        <label><input type="radio" name="m4" value="c"> 18</label>
-      </div>
-
-      <div class="question">
-        <p>5. What is 7 × 3?</p>
-        <label><input type="radio" name="m5" value="a"> 21</label>
-        <label><input type="radio" name="m5" value="b"> 24</label>
-        <label><input type="radio" name="m5" value="c"> 27</label>
-      </div>
-
-      <button type="button"
-      onclick="checkQuiz('mathQuiz','mathResult','m',['b','b','a','b','a'])">
-      Submit Math Quiz
+      <div id="mathQuestions"></div>
+      <button type="button" onclick="submitQuiz('math')">
+        Submit Math Quiz
       </button>
-
       <p class="result" id="mathResult"></p>
     </form>
   </div>
 </section>
 
-<!-- SCIENCE SECTION -->
-
 <section id="science">
-  <h2>🔬 Science</h2>
-  <p>Explore the amazing world of Science!</p>
+  <h2>🔬 Science Lessons</h2>
 
   <div class="lesson">
     <h3>1. Plants</h3>
-    <p>Plants need sunlight, water and air to grow.</p>
+    <p>Plants need sunlight, water, air and nutrients to grow.</p>
   </div>
 
   <div class="lesson">
@@ -382,117 +375,315 @@ footer {
     <p>The brain controls many body activities.</p>
   </div>
 
+  <div class="lesson">
+    <h3>4. Water</h3>
+    <p>Water is essential for all living things.</p>
+    <p>Water can exist as ice, liquid water and water vapour.</p>
+  </div>
+
   <div class="quiz">
     <h3>📝 Science Quiz</h3>
-    <p>Answer all five questions.</p>
-
     <form id="scienceQuiz">
-
-      <div class="question">
-        <p>1. What do plants need to grow?</p>
-        <label><input type="radio" name="s1" value="a"> Sunlight and water</label>
-        <label><input type="radio" name="s1" value="b"> Plastic</label>
-        <label><input type="radio" name="s1" value="c"> Stones</label>
-      </div>
-
-      <div class="question">
-        <p>2. Which planet do we live on?</p>
-        <label><input type="radio" name="s2" value="a"> Venus</label>
-        <label><input type="radio" name="s2" value="b"> Earth</label>
-        <label><input type="radio" name="s2" value="c"> Saturn</label>
-      </div>
-
-      <div class="question">
-        <p>3. Which star gives us light?</p>
-        <label><input type="radio" name="s3" value="a"> Sun</label>
-        <label><input type="radio" name="s3" value="b"> Moon</label>
-        <label><input type="radio" name="s3" value="c"> Earth</label>
-      </div>
-
-      <div class="question">
-        <p>4. Which organ pumps blood?</p>
-        <label><input type="radio" name="s4" value="a"> Brain</label>
-        <label><input type="radio" name="s4" value="b"> Heart</label>
-        <label><input type="radio" name="s4" value="c"> Lungs</label>
-      </div>
-
-      <div class="question">
-        <p>5. Which organ controls the body?</p>
-        <label><input type="radio" name="s5" value="a"> Brain</label>
-        <label><input type="radio" name="s5" value="b"> Hand</label>
-        <label><input type="radio" name="s5" value="c"> Foot</label>
-      </div>
-
-      <button type="button"
-      onclick="checkQuiz('scienceQuiz','scienceResult','s',['a','b','a','b','a'])">
-      Submit Science Quiz
+      <div id="scienceQuestions"></div>
+      <button type="button" onclick="submitQuiz('science')">
+        Submit Science Quiz
       </button>
-
       <p class="result" id="scienceResult"></p>
     </form>
   </div>
 </section>
 
-<!-- ABOUT SECTION -->
+<section id="scores">
+  <h2>🏆 My Scores</h2>
+  <div class="score-box">
+    <p>English: <strong id="englishScore">Not attempted</strong></p>
+    <p>Mathematics: <strong id="mathScore">Not attempted</strong></p>
+    <p>Science: <strong id="scienceScore">Not attempted</strong></p>
+    <h3>Total Points: <span id="totalScore">0</span> / 15</h3>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <h2>🥇 Leaderboard</h2>
+  <p>Enter your name to save your quiz score on this device.</p>
+
+  <input type="text" id="playerName" placeholder="Enter your name">
+  <button onclick="savePlayer()">Save My Name</button>
+
+  <div class="score-box">
+    <h3>Top Players</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardList"></tbody>
+    </table>
+  </div>
+
+  <p style="font-size:13px">
+    Note: This leaderboard saves scores in this browser only.
+    It is not a shared online leaderboard.
+  </p>
+</section>
 
 <section id="about">
   <h2>About Learning Planet</h2>
-
   <p>
     Learning Planet is an educational website
-    created to help students learn English,
-    Mathematics and Science in an easy way.
+    designed to make learning easy, fun and interesting.
   </p>
-
-  <p>
-    Our mission is to make learning simple,
-    interesting and enjoyable for everyone.
-  </p>
-
-  <h3>Learn, Practice and Grow! 🚀</h3>
+  <h3>Keep Learning, Keep Growing! 🌟</h3>
 </section>
 
 <footer>
   <p>© 2026 Learning Planet</p>
-  <p>Keep Learning, Keep Growing!</p>
+  <p>Made for curious learners ❤️</p>
 </footer>
 
-<!-- QUIZ JAVASCRIPT -->
-
 <script>
-function checkQuiz(formId, resultId, prefix, answers) {
-  const form = document.getElementById(formId);
+const quizData = {
+  english: [
+    {
+      q: "Which one is a noun?",
+      o: ["Run","School","Beautiful"],
+      a: 1
+    },
+    {
+      q: "Which one is a pronoun?",
+      o: ["He","Book","Eat"],
+      a: 0
+    },
+    {
+      q: "Which one is a verb?",
+      o: ["Tall","Play","Table"],
+      a: 1
+    },
+    {
+      q: "Which one is an adjective?",
+      o: ["Happy","Run","School"],
+      a: 0
+    },
+    {
+      q: "What is the plural of Child?",
+      o: ["Childs","Children","Childes"],
+      a: 1
+    }
+  ],
+
+  math: [
+    {
+      q: "What is 15 + 5?",
+      o: ["15","20","25"],
+      a: 1
+    },
+    {
+      q: "What is 20 - 8?",
+      o: ["10","12","14"],
+      a: 1
+    },
+    {
+      q: "What is 6 × 4?",
+      o: ["20","24","28"],
+      a: 1
+    },
+    {
+      q: "What is 30 ÷ 5?",
+      o: ["5","6","7"],
+      a: 1
+    },
+    {
+      q: "What is 9 × 3?",
+      o: ["18","27","21"],
+      a: 1
+    }
+  ],
+
+  science: [
+    {
+      q: "What do plants need to grow?",
+      o: ["Sunlight and water","Plastic","Stones"],
+      a: 0
+    },
+    {
+      q: "Which planet do we live on?",
+      o: ["Venus","Earth","Saturn"],
+      a: 1
+    },
+    {
+      q: "Which star gives us light?",
+      o: ["Sun","Moon","Earth"],
+      a: 0
+    },
+    {
+      q: "Which organ pumps blood?",
+      o: ["Brain","Heart","Lungs"],
+      a: 1
+    },
+    {
+      q: "What is frozen water called?",
+      o: ["Steam","Ice","Air"],
+      a: 1
+    }
+  ]
+};
+
+const scores = JSON.parse(
+  localStorage.getItem("lpScores") || "{}"
+);
+
+let player = localStorage.getItem("lpPlayer") || "";
+
+document.getElementById("playerName").value = player;
+
+function makeQuiz(subject) {
+  const container = document.getElementById(subject + "Questions");
+
+  quizData[subject].forEach((item,index) => {
+    let html = `
+      <div class="question">
+        <p>${index + 1}. ${item.q}</p>
+    `;
+
+    item.o.forEach((option,i) => {
+      html += `
+        <label>
+          <input type="radio"
+          name="${subject}${index}"
+          value="${i}">
+          ${option}
+        </label>
+      `;
+    });
+
+    html += "</div>";
+    container.innerHTML += html;
+  });
+}
+
+function submitQuiz(subject) {
   let score = 0;
   let unanswered = 0;
 
-  for (let i = 0; i < answers.length; i++) {
-    const selected = form.querySelector(
-      'input[name="' + prefix + (i + 1) + '"]:checked'
+  quizData[subject].forEach((item,index) => {
+    const selected = document.querySelector(
+      'input[name="' + subject + index + '"]:checked'
     );
 
     if (!selected) {
       unanswered++;
-    } else if (selected.value === answers[i]) {
+    } else if (Number(selected.value) === item.a) {
       score++;
     }
-  }
+  });
 
-  const result = document.getElementById(resultId);
+  const result = document.getElementById(subject + "Result");
 
   if (unanswered > 0) {
     result.textContent =
-      'Please answer all questions! ' +
-      unanswered + ' question(s) left.';
+      "Please answer all questions first!";
     return;
   }
 
+  scores[subject] = score;
+  localStorage.setItem("lpScores",JSON.stringify(scores));
+
   result.textContent =
-    'Your Score: ' + score + ' / ' + answers.length +
-    (score === 5 ? ' 🎉 Excellent!' :
-    score >= 3 ? ' 👍 Good job! Keep practicing!' :
-    ' 📚 Keep learning and try again!');
+    "Your Score: " + score + " / 5 " +
+    (score === 5 ? "🎉 Excellent!" :
+    score >= 3 ? "👍 Good Job!" : "📚 Keep Practicing!");
+
+  updateScores();
+  updateLeaderboard();
 }
+
+function savePlayer() {
+  const name = document.getElementById("playerName").value.trim();
+
+  if (!name) {
+    alert("Please enter your name!");
+    return;
+  }
+
+  player = name;
+  localStorage.setItem("lpPlayer",player);
+  updateLeaderboard();
+  alert("Your name has been saved!");
+}
+
+function getTotal() {
+  return (scores.english || 0) +
+         (scores.math || 0) +
+         (scores.science || 0);
+}
+
+function updateScores() {
+  ["english","math","science"].forEach(subject => {
+    document.getElementById(subject + "Score").textContent =
+      scores[subject] === undefined
+      ? "Not attempted"
+      : scores[subject] + " / 5";
+  });
+
+  document.getElementById("totalScore").textContent = getTotal();
+}
+
+function updateLeaderboard() {
+  const list = document.getElementById("leaderboardList");
+
+  if (!player) {
+    list.innerHTML =
+      "<tr><td colspan='3'>Save your name to join!</td></tr>";
+    return;
+  }
+
+  const players = JSON.parse(
+    localStorage.getItem("lpPlayers") || "{}"
+  );
+
+  players[player] = Math.max(
+    players[player] || 0,
+    getTotal()
+  );
+
+  localStorage.setItem("lpPlayers",JSON.stringify(players));
+
+  const sorted = Object.entries(players)
+    .sort((a,b) => b[1] - a[1])
+    .slice(0,10);
+
+  list.innerHTML = "";
+
+  sorted.forEach((entry,index) => {
+    list.innerHTML += `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${escapeHTML(entry[0])}</td>
+        <td>${entry[1]}</td>
+      </tr>
+    `;
+  });
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+makeQuiz("english");
+makeQuiz("math");
+makeQuiz("science");
+updateScores();
+updateLeaderboard();
 </script>
 
 </body>
-  </html>
+</html>
